@@ -1,0 +1,9 @@
+{
+  "appId": "ir.jadval.sharhdarmatn",
+  "appName": "sorena jadval",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
