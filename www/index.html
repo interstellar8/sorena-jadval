@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" content="#111111" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -74,7 +74,7 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.38;
-      min-height: 100vh;
+      min-height: 100dvh;
     }
     body.modal-open { overflow: hidden; }
     button, input { font-family: inherit; }
@@ -1552,5 +1552,15 @@ document.addEventListener('touchmove',e=>{
   lastDist=d;}
 },{passive:false});
 document.addEventListener('touchend',()=>lastDist=0);
+</script><script>
+// keepCellVisible: keep active cell above keyboard
+document.addEventListener('focusin',e=>{
+ if(e.target && e.target.tagName==='INPUT'){
+  setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300);
+ }});
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>{
+ const a=document.activeElement;
+ if(a&&a.tagName==='INPUT') setTimeout(()=>a.scrollIntoView({block:'center'}),100);
+});}
 </script></body>
 </html>
