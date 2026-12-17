@@ -901,16 +901,7 @@
     function handleCellTap(r, c, shouldFocus = true) {
       const cur = getActiveCell();
       // 1. Tapping already-active cell toggles ONLY between H and V words passing through (r,c)
-      if (activeWord && cur.r === r && cur.c === c) {
-        const otherDir = activeWord.d === 'H' ? 'V' : 'H';
-        const otherWord = wordLookup[`${r},${c},${otherDir}`];
-        if (otherWord) {
-          const oc = computeWordCells(otherWord);
-          const idx = oc.findIndex(p => p.r === r && p.c === c);
-          lockActiveWord(otherWord, idx >= 0 ? idx : 0, shouldFocus);
-        }
-        return;
-      }
+      if (activeWord && cur.r === r && cur.c === c) { updateHighlightDOM(shouldFocus); return; }
 
       // 2. If tapped cell is inside current locked activeWord, keep activeWord locked!
       if (activeWord) {
@@ -1000,11 +991,7 @@
                 handleCellTap(r, c, true);
               }
             });
-            inp.addEventListener('focus', () => {
-              if (isProgrammaticFocus) return;
-              const cur = getActiveCell();
-              if (cur.r !== r || cur.c !== c) handleCellTap(r, c, false);
-            });
+            inp.addEventListener('focus', () => {});
             inp.addEventListener('beforeinput', (e) => {
               if (isProgrammaticFocus) { e.preventDefault(); return; }
               if (e.inputType === 'deleteContentBackward') {
@@ -1552,15 +1539,5 @@ document.addEventListener('touchmove',e=>{
   lastDist=d;}
 },{passive:false});
 document.addEventListener('touchend',()=>lastDist=0);
-</script><script>
-// keepCellVisible: keep active cell above keyboard
-document.addEventListener('focusin',e=>{
- if(e.target && e.target.tagName==='INPUT'){
-  setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300);
- }});
-if(window.visualViewport){visualViewport.addEventListener('resize',()=>{
- const a=document.activeElement;
- if(a&&a.tagName==='INPUT') setTimeout(()=>a.scrollIntoView({block:'center'}),100);
-});}
 </script></body>
 </html>
