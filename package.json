@@ -1,0 +1,17 @@
+{
+  "name": "jadval-sharh-dar-matn-100",
+  "version": "1.0.0",
+  "description": "Persian Arrowword Crossword (100 Levels) - Android APK via Capacitor",
+  "private": true,
+  "scripts": {
+    "cap:init": "npx cap add android && npx cap sync android",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
