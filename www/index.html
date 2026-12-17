@@ -1007,9 +1007,10 @@
             });
             inp.addEventListener('beforeinput', (e) => {
               if (isProgrammaticFocus) { e.preventDefault(); return; }
-              if (e.inputType === 'deleteContentBackward' && !st.e[r][c]) {
+              if (e.inputType === 'deleteContentBackward') {
                 e.preventDefault();
-                stepBackInActiveWord();
+                if (st.e[r][c]) { setCellValue(r, c, '', ''); saveData(); updateStatsUI(); }
+                else stepBackInActiveWord();
               }
             });
             inp.addEventListener('keydown', (e) => handleKeydown(e, r, c));
@@ -1189,10 +1190,7 @@
       setCellValue(r, c, ch, '');
 
       // Advance STRICTLY to cells[idx + 1], and STOP cleanly at activeWordCells.length - 1!
-      if (curIdx !== -1 && curIdx < activeWordCells.length - 1) {
-        activeIdx = curIdx + 1;
-        updateHighlightDOM(true);
-      }
+      if (curIdx !== -1) { activeIdx = curIdx; }
 
       saveData();
       updateStatsUI();
